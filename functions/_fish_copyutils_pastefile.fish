@@ -1,6 +1,4 @@
-# Paste clipboard contents to file
-# Arguments: $argv[1] - file path
-function _fish_copyutils_copyfile
+function _fish_copyutils_pastefile --argument-names "path" --description "Paste clipboard contents to file"
     argparse --min-args 1 --max-args 1 -- $argv
     or return
 

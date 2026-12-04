@@ -1,73 +1,64 @@
-<div align="center">
-  <img src="./assets/logo.png" alt="fish-copyutils" height="200" />
-</div>
+![fish-copyutils logo](./assets/logo.png)
 
 # fish-copyutils
 
-A port of the [Oh-My-Zsh](https://github.com/ohmyzsh/ohmyzsh) plugins [copybuffer](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copybuffer), [copyfile](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copyfile), and [copypath](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copypath) for the Fish shell, plus some extras.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-copyutils
 ```
 
-### Usage
+## Usage
 
-#### `copybuffer`
+### `copybuffer`
 
-Copy text in command line to clipboard
+Press `ctrl+o` to copy the command you are typing.
 
-```shell
-echo "A command still being typed" # -> Copy with `ctrl+o`
+### `copyfile`
+
+Copy the contents of a file.
+
+```fish
+copyfile hello_world.txt
 ```
 
-`ctrl+o` keybinding can be rebound with `copybuffer_keybind` variable; just reinstall after doing so
+### `pastefile`
 
-#### `copyfile`
+Write the clipboard to a new file. An existing file is not overwritten.
 
-Copy file contents to clipboard
-
-```shell
-copyfile hello_world.txt # -> Hello, world!
+```fish
+pastefile hello_world.txt
 ```
 
-#### `pastefile`
+### `copypath`
 
-Paste clipboard contents to file
+Copy the absolute path of a file or directory. The default is the current directory.
 
-```shell
-pastefile hello_world.txt # -> hello_world.txt created
+```fish
+copypath /foo/bar
+cd /foo/bar; and copypath # copies the same path
 ```
 
-#### `copypath`
+### `copy` and `paste`
 
-Copy path to clipboard
+Aliases for `fish_clipboard_copy` and `fish_clipboard_paste`. They exist only in interactive shells, so scripts keep the system `paste` command.
 
-```shell
-# both of these have the same result
-copypath /foo/bar # -> /foo/bar
-cd /foo/bar
-copypath          # -> /foo/bar
-```
+## Configuration
 
-#### `copy`, `paste`
+| Variable | Description | Default |
+| --- | --- | --- |
+| `copybuffer_keybind` | Key that runs `copybuffer`. Set it before the plugin loads | `\co` (`ctrl+o`) |
 
-Aliases for `fish_clipboard_copy` and `fish_clipboard_paste`.
+## Requirements
 
-### Requirements
+Requires a clipboard tool that [`fish_clipboard_copy`](https://fishshell.com/docs/current/cmds/fish_clipboard_copy.html) supports, such as `pbcopy`, `wl-copy`, `xsel`, `xclip`, or `clip.exe`.
 
-As you might expect, currently heavily leverages the `fish_clipboard_copy` and `fish_clipboard_paste` functions built into the shell, which only support the following system clipboards:
+## Acknowledgement
 
-- `pbcopy`
-- `wl-copy` using Wayland
-- `xsel` and `xclip` for X11
-- `clip.exe` on Windows
+This was a port of the [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) plugins [copybuffer](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copybuffer), [copyfile](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copyfile), and [copypath](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copypath), plus some extras.
 
-See the [docs](https://fishshell.com/docs/current/cmds/fish_clipboard_copy.html) for more details.
-
-### License
+## License
 
 [MIT](./LICENSE)

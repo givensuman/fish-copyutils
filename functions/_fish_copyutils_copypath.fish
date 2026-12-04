@@ -1,6 +1,4 @@
-# Copy path to clipboard
-# Arguments: $argv[1] - file/directory path (optional, defaults to pwd)
-function _fish_copyutils_copypath
+function _fish_copyutils_copypath --argument-names "path" --description "Copy path to clipboard"
     argparse --max-args 1 -- $argv
     or return
 
